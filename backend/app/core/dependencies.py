@@ -11,6 +11,7 @@ from app.core.database import create_engine_and_sessionmaker
 from app.core.redis import RedisManager
 from app.core.security import AESGCMCredentialCipher, CredentialCipher
 from app.modules.agent.orchestrator import AgentEventBroker
+from app.modules.monitoring.service import MonitoringBroker
 from app.modules.ssh.pool import SSHConnectionManager
 
 
@@ -31,6 +32,7 @@ class ServiceContainer:
         self.cipher: CredentialCipher = AESGCMCredentialCipher(settings.credential_master_key)
         self.ssh_manager = SSHConnectionManager()
         self.agent_broker = AgentEventBroker()
+        self.monitoring_broker = MonitoringBroker()
 
     async def shutdown(self) -> None:
         await self.ssh_manager.close_all()

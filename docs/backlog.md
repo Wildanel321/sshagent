@@ -28,14 +28,14 @@
 - [x] AI Provider settings UI + provider adapter test suite
 
 ## Phase 6: Autonomous AI Agent & Tool Registry
-- [ ] Typed tool registry (Server, SSH, Files, Docker, System, Network)
-- [ ] Bounded agent orchestrator state machine + WebSocket progress streaming
-- [ ] AI Agent workspace UI
+- [x] Typed tool registry (Server, SSH, Files, Docker, System, Network)
+- [x] Bounded agent orchestrator state machine + WebSocket progress streaming
+- [x] AI Agent workspace UI
 
 ## Phase 7: Security Policy, Approvals & Audit Logs
-- [ ] 5-level policy engine, bound approval cryptographic hashing, emergency cancellation
-- [ ] Append-only audit log service + Approval Queue & Activity Logs pages
-- [ ] Security & approval replay/tamper tests
+- [x] 5-level policy engine, bound approval cryptographic hashing, emergency cancellation
+- [x] Append-only audit log service + Approval Queue & Activity Logs pages
+- [x] Security & approval replay/tamper tests
 
 ## Phase 8: SFTP File Manager
 - [ ] Path-validated SFTP operations, config backup, size limits

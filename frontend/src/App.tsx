@@ -8,6 +8,8 @@ import { ActivityLogsPage } from "@/pages/ActivityLogsPage";
 import { AIAgentPage } from "@/pages/AIAgentPage";
 import { AIProvidersPage } from "@/pages/AIProvidersPage";
 import { ApprovalQueuePage } from "@/pages/ApprovalQueuePage";
+import { FileManagerPage } from "@/pages/FileManagerPage";
+import { MonitoringPage } from "@/pages/MonitoringPage";
 import {
   AddEditServerPage,
   ServerDetailsPage,
@@ -17,8 +19,6 @@ import { TerminalPage } from "@/pages/TerminalPage";
 import {
   AgentMemoryPage,
   DockerManagerPage,
-  FileManagerPage,
-  MonitoringPage,
   SettingsPage,
   SystemManagerPage,
 } from "@/pages/WorkspacePages";

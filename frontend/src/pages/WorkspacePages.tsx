@@ -40,19 +40,6 @@ function ModulePage({
   );
 }
 
-export function FileManagerPage() {
-  return (
-    <ModulePage
-      title="Remote File Manager"
-      subtitle="SFTP browser with path-traversal protection, transfer limits, and automatic config backups."
-      emptyTitle="No SFTP connection active"
-      emptyDescription="Choose an Ubuntu server to inspect directories, upload/download files, or edit configurations safely."
-      actionLabel="Select Server"
-      actionPath="/servers"
-    />
-  );
-}
-
 export function DockerManagerPage() {
   return (
     <ModulePage
@@ -60,19 +47,6 @@ export function DockerManagerPage() {
       subtitle="Manage containers, logs, images, volumes, networks, and Docker Compose projects."
       emptyTitle="No Docker host selected"
       emptyDescription="Connect to a server with Docker Engine installed to inspect and control workloads."
-      actionLabel="Select Server"
-      actionPath="/servers"
-    />
-  );
-}
-
-export function MonitoringPage() {
-  return (
-    <ModulePage
-      title="Server Monitoring"
-      subtitle="Agentless real-time CPU, RAM, swap, disk, network, load, and process telemetry."
-      emptyTitle="No monitoring snapshots collected"
-      emptyDescription="Telemetry begins streaming via WebSocket once a server is connected."
       actionLabel="Select Server"
       actionPath="/servers"
     />

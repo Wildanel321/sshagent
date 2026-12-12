@@ -20,11 +20,14 @@ import {
   TerminalSquare,
   User,
 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { apiFetch } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import type { ServerSnapshotDto } from "@/pages/MonitoringPage";
 import { useAuthStore } from "@/stores/authStore";
 import { useWorkspaceStore } from "@/stores/workspaceStore";
 
@@ -73,8 +76,21 @@ const ROUTE_TITLES: Record<string, string> = {
 export function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { selectedServer, selectedModelId, rightPanelOpen, toggleRightPanel } = useWorkspaceStore();
-  const { user, logout } = useAuthStore();
+  const { selectedServer, selectedServerId, selectedModelId, rightPanelOpen, toggleRightPanel } =
+    useWorkspaceStore();
+  const { accessToken, user, logout } = useAuthStore();
+
+  const contextSnapshotQuery = useQuery({
+    queryKey: ["metrics-current", selectedServerId],
+    queryFn: () =>
+      apiFetch<ServerSnapshotDto | null>(
+        `/servers/${selectedServerId}/metrics/current`,
+        {},
+        accessToken,
+      ),
+    enabled: Boolean(accessToken && selectedServerId),
+  });
+  const liveSnap = contextSnapshotQuery.data;
 
   const workspaceTitle =
     ROUTE_TITLES[location.pathname] ??
@@ -273,28 +289,44 @@ export function AppShell({ children }: { children: ReactNode }) {
                       <Cpu className="h-3.5 w-3.5" />
                       <span>CPU</span>
                     </div>
-                    <div className="mt-1 font-mono text-sm text-zinc-200">—</div>
+                    <div className="mt-1 font-mono text-sm text-zinc-200">
+                      {liveSnap?.cpu_percent !== null && liveSnap?.cpu_percent !== undefined
+                        ? `${liveSnap.cpu_percent}%`
+                        : "—"}
+                    </div>
                   </div>
                   <div className="rounded border border-zinc-800/90 bg-zinc-900/40 p-2.5">
                     <div className="flex items-center gap-1.5 text-zinc-400">
                       <MemoryStick className="h-3.5 w-3.5" />
                       <span>RAM</span>
                     </div>
-                    <div className="mt-1 font-mono text-sm text-zinc-200">—</div>
+                    <div className="mt-1 font-mono text-sm text-zinc-200">
+                      {liveSnap?.ram_used_mb !== null && liveSnap?.ram_used_mb !== undefined
+                        ? `${liveSnap.ram_used_mb}M`
+                        : "—"}
+                    </div>
                   </div>
                   <div className="rounded border border-zinc-800/90 bg-zinc-900/40 p-2.5">
                     <div className="flex items-center gap-1.5 text-zinc-400">
                       <HardDrive className="h-3.5 w-3.5" />
                       <span>Disk</span>
                     </div>
-                    <div className="mt-1 font-mono text-sm text-zinc-200">—</div>
+                    <div className="mt-1 font-mono text-sm text-zinc-200">
+                      {liveSnap?.disk_used_gb !== null && liveSnap?.disk_used_gb !== undefined
+                        ? `${liveSnap.disk_used_gb}G`
+                        : "—"}
+                    </div>
                   </div>
                   <div className="rounded border border-zinc-800/90 bg-zinc-900/40 p-2.5">
                     <div className="flex items-center gap-1.5 text-zinc-400">
                       <Network className="h-3.5 w-3.5" />
-                      <span>Network</span>
+                      <span>Load</span>
                     </div>
-                    <div className="mt-1 font-mono text-sm text-zinc-200">—</div>
+                    <div className="mt-1 font-mono text-sm text-zinc-200">
+                      {liveSnap?.load_1m !== null && liveSnap?.load_1m !== undefined
+                        ? `${liveSnap.load_1m}`
+                        : "—"}
+                    </div>
                   </div>
                 </div>
                 <p className="text-[11px] text-zinc-500">

@@ -1,0 +1,1 @@
+"""Cryptographically bound approval manager."""
